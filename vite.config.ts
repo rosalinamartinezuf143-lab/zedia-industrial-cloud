@@ -5,6 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative asset URLs keep the build portable across GitHub Pages and CloudBase folders.
+    base: './',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
