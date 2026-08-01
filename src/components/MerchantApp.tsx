@@ -511,7 +511,7 @@ export const MerchantApp: React.FC<MerchantAppProps> = ({
                     </div>
                     <div>
                       <span className="text-gray-400 font-bold block">客户提交收货地点:</span>
-                      <p className="font-semibold text-gray-700">上海市徐汇区漕溪北路398号汇智大厦18F 泽叠创想工作室</p>
+                      <p className="font-semibold text-gray-700">上海市徐汇区漕溪北路398号汇智大厦18F 印计创想工作室</p>
                     </div>
                   </div>
 
@@ -880,7 +880,7 @@ export const MerchantApp: React.FC<MerchantAppProps> = ({
                 <div className="space-y-3">
                   <h4 className="font-black text-gray-900 text-sm flex items-center space-x-1.5">
                     <Shield className="h-4.5 w-4.5 text-emerald-600" />
-                    <span>Zedia Escrow 资金结算规则</span>
+                    <span>Creatink Escrow 资金结算规则</span>
                   </h4>
                   <p className="text-xs text-gray-500 leading-relaxed">
                     为保障采购方设计版权安全及印花质量，本平台联合中国网商银行为交易双方提供<b>第三方资金托管担保</b>。
@@ -903,7 +903,7 @@ export const MerchantApp: React.FC<MerchantAppProps> = ({
                 </div>
 
                 <div className="bg-violet-50 rounded-xl p-3 border border-violet-100 text-[10px] text-violet-700">
-                  如有大宗涉外信用证结算需求，请联系 Zedia 首席商务代表：<b>bd@zedia.cn</b>
+                  如有大宗涉外信用证结算需求，请联系 Creatink 首席商务代表：<b>bd@creatink.cn</b>
                 </div>
               </div>
             </div>
@@ -1062,7 +1062,7 @@ export const MerchantApp: React.FC<MerchantAppProps> = ({
                         <span>官方品质履约监督电话</span>
                       </div>
                       <p className="text-[10px] text-amber-700 leading-relaxed">
-                        上海精造是 Zedia Creative (泽叠创想) 特约高级工艺包干供应商，如有账目疑问或退款争议，请直接联系平台官方品控热线：<b>support@zedia.cn</b>
+                        上海精造是 Creatink Creative (印计创想) 特约高级工艺包干供应商，如有账目疑问或退款争议，请直接联系平台官方品控热线：<b>support@creatink.cn</b>
                       </p>
                     </div>
                   </div>

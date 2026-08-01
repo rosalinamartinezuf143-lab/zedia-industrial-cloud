@@ -35,7 +35,7 @@ export const generateMerchants = (): Merchant[] => {
     logo: '✨',
     level: '高级生产伙伴',
     rating: 4.9,
-    contact: '021-88921024 / zedia@jingzao.cn',
+    contact: '021-88921024 / creatink@jingzao.cn',
     capabilities: ['UV彩印', '激光切割', '亚克力打磨', '热弯折边', '双面覆膜', '加固五金'],
     serviceAreas: ['江浙沪地区', '华东地区', '全国范围'],
     avatar: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100&auto=format&fit=crop&q=80',
@@ -190,23 +190,23 @@ export const PRODUCT_CATEGORIES = [
 
 // Saved Addresses for Buyer "林"
 export const initialAddresses: SavedAddress[] = [
-  { id: 'addr-1', name: '林逸凡', phone: '18612345678', area: '上海市徐汇区', detail: '漕溪北路398号 汇智大厦 18F 泽叠创想工作室', isDefault: true },
+  { id: 'addr-1', name: '林逸凡', phone: '18612345678', area: '上海市徐汇区', detail: '漕溪北路398号 汇智大厦 18F 印计创想工作室', isDefault: true },
   { id: 'addr-2', name: '林逸凡', phone: '18612345678', area: '浙江省杭州市', detail: '西湖区 文三路42号 创业工坊 A-302', isDefault: false },
   { id: 'addr-3', name: '林秋敏', phone: '13988776655', area: '广东省深圳市', detail: '南山区 科技园科苑路28号 智研大厦5楼', isDefault: false }
 ];
 
 // Prepopulated Spend Records for Buyer "林"
 export const initialSpendRecords: SpendRecord[] = [
-  { id: 'tx-201', date: '2026-07-15 14:22', orderId: 'O-1001', productName: '亚克力半透明立牌x350件', amount: 7490.00, status: '已支付' },
-  { id: 'tx-202', date: '2026-07-12 11:05', orderId: 'O-1002', productName: '镭射幻彩明信片x1250张', amount: 15625.00, status: '已结算' },
-  { id: 'tx-203', date: '2026-07-08 09:30', orderId: 'O-1005', productName: '高定重磅帆布袋x180件', amount: 5130.00, status: '已完成' },
-  { id: 'tx-204', date: '2026-07-01 16:40', orderId: 'O-1008', productName: 'PVC微发光钥匙扣x620件', amount: 6944.00, status: '已完成' },
-  { id: 'tx-205', date: '2026-06-28 10:15', orderId: 'O-1011', productName: '皮质特热凹印手账本x135件', amount: 4320.00, status: '已完成' },
-  { id: 'tx-206', date: '2026-06-20 15:33', orderId: 'O-1014', productName: '潮玩硅胶捏捏乐x245件', amount: 3185.00, status: '已退款' },
-  { id: 'tx-207', date: '2026-06-15 14:02', orderId: 'O-1022', productName: '天地盖艺术烫金包装盒x295个', amount: 9735.00, status: '已结算' },
-  { id: 'tx-208', date: '2026-06-02 11:44', orderId: 'O-1031', productName: '多层榫卯木雕摆件x85套', amount: 13090.00, status: '已结算' },
-  { id: 'tx-209', date: '2026-05-20 10:00', orderId: 'O-1045', productName: '无火植物扩香石膏摆件x65件', amount: 3120.00, status: '已结算' },
-  { id: 'tx-210', date: '2026-05-11 16:20', orderId: 'O-1052', productName: '羊毛呢数码热升华挂毯x28幅', amount: 2352.00, status: '已结算' }
+  { id: 'tx-201', date: '2026-07-15 14:22', orderId: 'O-1001', productName: '亚克力半透明立牌x350件', amount: 680, status: '已支付' },
+  { id: 'tx-202', date: '2026-07-12 11:05', orderId: 'O-1002', productName: '镭射幻彩明信片x1250张', amount: 920, status: '已结算' },
+  { id: 'tx-203', date: '2026-07-08 09:30', orderId: 'O-1005', productName: '高定重磅帆布袋x180件', amount: 760, status: '已完成' },
+  { id: 'tx-204', date: '2026-07-01 16:40', orderId: 'O-1008', productName: 'PVC微发光钥匙扣x620件', amount: 634, status: '已完成' },
+  { id: 'tx-205', date: '2026-06-28 10:15', orderId: 'O-1011', productName: '皮质特热凹印手账本x135件', amount: 853, status: '已完成' },
+  { id: 'tx-206', date: '2026-06-20 15:33', orderId: 'O-1014', productName: '潮玩硅胶捏捏乐x245件', amount: 540, status: '已退款' },
+  { id: 'tx-207', date: '2026-06-15 14:02', orderId: 'O-1022', productName: '天地盖艺术烫金包装盒x295个', amount: 705, status: '已结算' },
+  { id: 'tx-208', date: '2026-06-02 11:44', orderId: 'O-1031', productName: '多层榫卯木雕摆件x85套', amount: 411, status: '已结算' },
+  { id: 'tx-209', date: '2026-05-20 10:00', orderId: 'O-1045', productName: '无火植物扩香石膏摆件x65件', amount: 482, status: '已结算' },
+  { id: 'tx-210', date: '2026-05-11 16:20', orderId: 'O-1052', productName: '羊毛呢数码热升华挂毯x28幅', amount: 993, status: '已结算' }
 ];
 
 // Materials for Blueprint & Mockup options
@@ -228,6 +228,7 @@ export const SIZE_OPTIONS: Record<string, string[]> = {
 // 3. Generate 100 Orders
 export const generateOrders = (): Order[] => {
   const orders: Order[] = [];
+  const sampleOrderPrice = (seed: number) => 50 + ((seed * 73) % 951);
 
   // Active production Order 1 (上海精造)
   orders.push({
@@ -235,7 +236,7 @@ export const generateOrders = (): Order[] => {
     name: '精品动漫亚克力立牌',
     category: '亚克力类',
     image: PRODUCT_CATEGORIES[0].image,
-    price: 7490.00,
+    price: 680,
     customerName: '林逸凡',
     customerAvatar: '林',
     date: getDateDaysAgo(1),
@@ -243,7 +244,7 @@ export const generateOrders = (): Order[] => {
     material: '进口3mm高透亚克力',
     size: '12cm x 12cm',
     quantity: 350,
-    address: '上海市徐汇区 漕溪北路398号 汇智大厦 18F 泽叠创想工作室',
+    address: '上海市徐汇区 漕溪北路398号 汇智大厦 18F 印计创想工作室',
     phone: '18612345678',
     buyerName: '林逸凡',
     isPremiumAI: true,
@@ -261,7 +262,7 @@ export const generateOrders = (): Order[] => {
       { name: '吸塑防尘内胆包装', qty: 350, unit: '套', price: 1.2 }
     ],
     timeline: [
-      { status: 'PAY', title: '买家下单并支付', time: getDateDaysAgo(1) + ' 10:24', desc: '订单支付成功，金额 ¥7,490.00', active: true },
+      { status: 'PAY', title: '买家下单并支付', time: getDateDaysAgo(1) + ' 10:24', desc: '订单支付成功，金额 ¥680', active: true },
       { status: 'ALLOCATE', title: '平台智能派单', time: getDateDaysAgo(1) + ' 11:15', desc: '匹配服务商「上海精造」（能力指数 98%）', active: true },
       { status: 'CONFIRM', title: '供应商确认接单', time: getDateDaysAgo(1) + ' 11:30', desc: '接单成功，工艺组确认排程，准备排刀与调墨', active: true },
       { status: 'PRODUCING', title: '车间拉线生产中', time: getDateDaysAgo(1) + ' 13:00', desc: '激光精细裁切中，当前轴温稳定，刀路校准完成', active: true },
@@ -275,7 +276,7 @@ export const generateOrders = (): Order[] => {
     name: '炫彩镭射画风明信片',
     category: '纸质印刷类',
     image: PRODUCT_CATEGORIES[1].image,
-    price: 15625.00,
+    price: 920,
     customerName: '林逸凡',
     customerAvatar: '林',
     date: getDateDaysAgo(3),
@@ -283,7 +284,7 @@ export const generateOrders = (): Order[] => {
     material: '300g特种彩虹双面镭射纸',
     size: '10cm x 15cm 明信片',
     quantity: 1250,
-    address: '上海市徐汇区 漕溪北路398号 汇智大厦 18F 泽叠创想工作室',
+    address: '上海市徐汇区 漕溪北路398号 汇智大厦 18F 印计创想工作室',
     phone: '18612345678',
     buyerName: '林逸凡',
     merchantId: 'm-1',
@@ -306,7 +307,7 @@ export const generateOrders = (): Order[] => {
     name: '高定重磅电脑刺绣帆布袋',
     category: '布艺周边类',
     image: PRODUCT_CATEGORIES[2].image,
-    price: 5130.00,
+    price: 760,
     customerName: '林逸凡',
     customerAvatar: '林',
     date: getDateDaysAgo(12),
@@ -314,7 +315,7 @@ export const generateOrders = (): Order[] => {
     material: '14安防泼水加厚斜纹帆布',
     size: '35cm x 40cm 加宽拉链版',
     quantity: 180,
-    address: '上海市徐汇区 漕溪北路398号 汇智大厦 18F 泽叠创想工作室',
+    address: '上海市徐汇区 漕溪北路398号 汇智大厦 18F 印计创想工作室',
     phone: '18612345678',
     buyerName: '林逸凡',
     merchantId: 'm-1',
@@ -331,7 +332,7 @@ export const generateOrders = (): Order[] => {
     name: '潮玩硅胶捏捏乐（定制款）',
     category: '其它创新类',
     image: PRODUCT_CATEGORIES[8].image,
-    price: 3185.00,
+    price: 540,
     customerName: '林逸凡',
     customerAvatar: '林',
     date: getDateDaysAgo(16),
@@ -339,7 +340,7 @@ export const generateOrders = (): Order[] => {
     material: '环保无气味肤感硅胶',
     size: '常规单件 (一比一出模)',
     quantity: 245,
-    address: '上海市徐汇区 漕溪北路398号 汇智大厦 18F 泽叠创想工作室',
+    address: '上海市徐汇区 漕溪北路398号 汇智大厦 18F 印计创想工作室',
     phone: '18612345678',
     buyerName: '林逸凡',
     merchantId: 'm-1',
@@ -401,7 +402,7 @@ export const generateOrders = (): Order[] => {
 
     const qtyMultiplier = 0.4 + ((i * 17) % 31) / 15;
     const quantity = Math.max(10, Math.round(itemConfig.qty * qtyMultiplier));
-    const price = Math.round((itemConfig.price / itemConfig.qty) * quantity);
+    const price = sampleOrderPrice(i);
 
     const pCategory = PRODUCT_CATEGORIES.find(pc => pc.name.includes(itemConfig.cat.slice(0, 3))) || PRODUCT_CATEGORIES[i % PRODUCT_CATEGORIES.length];
 
@@ -459,7 +460,7 @@ export const generateOrders = (): Order[] => {
 
       const qtyMultiplier = 0.4 + ((extraIndex * 17) % 31) / 15;
       const quantity = Math.max(10, Math.round(itemConfig.qty * qtyMultiplier));
-      const price = Math.round((itemConfig.price / itemConfig.qty) * quantity);
+      const price = sampleOrderPrice(extraIndex);
 
       const pCategory = PRODUCT_CATEGORIES.find(pc => pc.name.includes(itemConfig.cat.slice(0, 3))) || PRODUCT_CATEGORIES[extraIndex % PRODUCT_CATEGORIES.length];
 
@@ -539,9 +540,9 @@ export const generateTransactions = (orders: Order[]): Transaction[] => {
       timestamp: getDateDaysAgo(15 + (i % 20)) + ' 10:15',
       orderId: `O-10${20 + i}`,
       orderName: `历史常规工艺款-${200 + i}件`,
-      amount: 4500.00,
-      commission: 360.00,
-      merchantPayout: 4140.00,
+      amount: 50 + ((i * 73) % 951),
+      commission: parseFloat(((50 + ((i * 73) % 951)) * 0.08).toFixed(2)),
+      merchantPayout: parseFloat(((50 + ((i * 73) % 951)) * 0.92).toFixed(2)),
       type: 'ORDER_PAY',
       status: 'SUCCESS',
       user: '李佳莹'
@@ -610,10 +611,10 @@ export const generateDisputes = (): Dispute[] => [
 
 // 6. Preloaded Users for User Management
 export const initialUsers: User[] = [
-  { id: 'u-1', name: '林逸凡', role: 'BUYER', email: 'lin.yifan@zedia.cn', status: 'ACTIVE', avatar: '林', joinDate: '2025-01-20' },
-  { id: 'u-2', name: '上海精造', role: 'MERCHANT', email: 'zedia@jingzao.cn', status: 'ACTIVE', avatar: '✨', joinDate: '2025-01-10', certificateName: '高精度数码雕刻机安全生产认证.pdf' },
+  { id: 'u-1', name: '林逸凡', role: 'BUYER', email: 'lin.yifan@creatink.cn', status: 'ACTIVE', avatar: '林', joinDate: '2025-01-20' },
+  { id: 'u-2', name: '上海精造', role: 'MERCHANT', email: 'creatink@jingzao.cn', status: 'ACTIVE', avatar: '✨', joinDate: '2025-01-10', certificateName: '高精度数码雕刻机安全生产认证.pdf' },
   { id: 'u-3', name: '深圳致美亚克力', role: 'MERCHANT', email: 'sz_zhimei@163.com', status: 'ACTIVE', avatar: '📦', joinDate: '2025-02-15', certificateName: '特种塑料加工环保排放资质.jpg' },
-  { id: 'u-4', name: '平台首席审核官', role: 'ADMIN', email: 'admin@zediaos.com', status: 'ACTIVE', avatar: '🛡️', joinDate: '2025-01-01' },
+  { id: 'u-4', name: '平台首席审核官', role: 'ADMIN', email: 'admin@creatinkos.com', status: 'ACTIVE', avatar: '🛡️', joinDate: '2025-01-01' },
   { id: 'u-5', name: '广州泛影高精印刷', role: 'MERCHANT', email: 'gz_fanying@outlook.com', status: 'ACTIVE', avatar: '📦', joinDate: '2025-03-02', certificateName: '日本小森重型四色印刷机执照.png' },
   { id: 'u-6', name: '黄子涵', role: 'BUYER', email: 'huang.zihan@qq.com', status: 'ACTIVE', avatar: '黄', joinDate: '2025-04-12' },
   { id: 'u-7', name: '李佳莹', role: 'BUYER', email: 'li.jiaying@gmail.com', status: 'ACTIVE', avatar: '李', joinDate: '2025-04-18' },

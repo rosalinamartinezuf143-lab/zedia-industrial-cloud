@@ -63,6 +63,12 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
   const [isPayingMembership, setIsPayingMembership] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [aiMockupPrompt, setAiMockupPrompt] = useState('');
+  const [generatedMockupUrl, setGeneratedMockupUrl] = useState<string | null>(null);
+  const [isGeneratingMockup, setIsGeneratingMockup] = useState(false);
+  const [aiGenerationError, setAiGenerationError] = useState('');
+  const [showAiGenerationPayment, setShowAiGenerationPayment] = useState(false);
+  const [isProcessingAiPayment, setIsProcessingAiPayment] = useState(false);
 
   // Order placing states
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
@@ -104,6 +110,8 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
   };
 
   const processFile = (file: File) => {
+    setGeneratedMockupUrl(null);
+    setAiGenerationError('');
     setIsUploading(true);
     setUploadProgress(10);
     const interval = setInterval(() => {
@@ -124,6 +132,8 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
   };
 
   const handleChooseSampleDesign = (url: string) => {
+    setGeneratedMockupUrl(null);
+    setAiGenerationError('');
     setIsUploading(true);
     setUploadProgress(0);
     const interval = setInterval(() => {
@@ -154,6 +164,67 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
     setCheckoutSize(SIZE_OPTIONS[categoryName][0]);
     setCheckoutQty(100);
     setActiveTab('checkout');
+  };
+
+  const handleGenerateAiMockup = async () => {
+    if (!uploadedDesign) {
+      setAiGenerationError('请先上传设计稿，或选择一张示例设计稿。');
+      return;
+    }
+
+    const endpoint = import.meta.env.VITE_AI_IMAGE_ENDPOINT?.trim();
+    if (!endpoint) {
+      setAiGenerationError('AI 生图服务当前未启用。');
+      return;
+    }
+
+    setIsGeneratingMockup(true);
+    setAiGenerationError('');
+    setCheckoutPreviewMode('AI_MOCKUP');
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: aiMockupPrompt.trim(),
+          productName: selectedProductForCheckout?.name || '创意定制制品',
+          material: checkoutMat,
+          size: checkoutSize,
+          imageDataUrl: uploadedDesign.startsWith('data:image/') ? uploadedDesign : undefined,
+          referenceImageUrl: uploadedDesign.startsWith('https://') ? uploadedDesign : undefined,
+        }),
+      });
+
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || typeof payload.imageDataUrl !== 'string') {
+        throw new Error(payload.error || 'AI 生图失败，请稍后重试。');
+      }
+
+      setGeneratedMockupUrl(payload.imageDataUrl);
+    } catch (error) {
+      setAiGenerationError(error instanceof Error ? error.message : 'AI 生图失败，请稍后重试。');
+    } finally {
+      setIsGeneratingMockup(false);
+    }
+  };
+
+  const handleRequestAiMockup = () => {
+    if (!uploadedDesign) {
+      setAiGenerationError('请先上传设计稿，或选择一张示例设计稿。');
+      setCheckoutPreviewMode('AI_MOCKUP');
+      return;
+    }
+    setShowAiGenerationPayment(true);
+  };
+
+  const handleConfirmAiMockupPayment = () => {
+    setIsProcessingAiPayment(true);
+    setTimeout(() => {
+      setIsProcessingAiPayment(false);
+      setShowAiGenerationPayment(false);
+      void handleGenerateAiMockup();
+    }, 800);
   };
 
   const calculateDynamicPrice = (category: string, mat: string, size: string, qty: number) => {
@@ -385,7 +456,7 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
           </div>
           <div className="flex items-center space-x-2 text-xs font-bold text-gray-500 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">
             <Shield className="h-3.5 w-3.5 text-amber-500" />
-            <span>Zedia 商家安全赔付履约险 • 已承保</span>
+            <span>Creatink 商家安全赔付履约险 • 已承保</span>
           </div>
         </div>
       </div>
@@ -401,10 +472,10 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
               <div className="absolute top-0 right-0 h-full w-1/2 opacity-25 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#db5369] via-[#7f0019] to-transparent"></div>
               
               <div className="relative z-10 max-w-xl space-y-6">
-                {/* Zedia Text Brand Label */}
+                {/* Creatink Text Brand Label */}
                 <div className="flex items-center space-x-2">
                   <span className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-                    Zedia
+                    Creatink
                   </span>
                   <span className="text-xs bg-white/10 px-2 py-1 rounded text-pink-200 tracking-wider font-semibold font-mono uppercase">
                     Creative
@@ -414,7 +485,7 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
                 <div className="space-y-3">
 
                   <h2 className="text-3xl md:text-5xl font-black tracking-tight leading-tight">
-                    泽叠创想，创意无限
+                    印计创想，创意无限
                   </h2>
                 </div>
 
@@ -530,7 +601,7 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
                       <span className="bg-indigo-50 text-indigo-600 text-[10px] px-2 py-0.5 rounded-full font-bold">已覆盖 238 家头部供应商</span>
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Zedia 官方联合推荐定制体系，支持混合材质裁切与多工艺叠加。
+                      Creatink 官方联合推荐定制体系，支持混合材质裁切与多工艺叠加。
                     </p>
                   </div>
                 </div>
@@ -935,13 +1006,7 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
                         工程蓝图
                       </button>
                       <button
-                        onClick={() => {
-                          if (!isMember) {
-                            setShowMembershipModal(true);
-                          } else {
-                            setCheckoutPreviewMode('AI_MOCKUP');
-                          }
-                        }}
+                        onClick={() => setCheckoutPreviewMode('AI_MOCKUP')}
                         className={`px-2.5 py-1 text-[10px] font-extrabold rounded-md transition-all flex items-center space-x-1 ${
                           checkoutPreviewMode === 'AI_MOCKUP'
                             ? 'bg-indigo-600 text-white shadow-sm'
@@ -950,7 +1015,6 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
                       >
                         <Sparkles className="h-2.5 w-2.5" />
                         <span>AI 实物图</span>
-                        {!isMember && <span className="text-[8px] bg-amber-400 text-amber-950 font-black px-1 rounded ml-1 scale-90">PRO</span>}
                       </button>
                     </div>
                   </div>
@@ -961,7 +1025,7 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
                       // Engineering blueprint rendering simulation
                       <div className="absolute inset-0 bg-blue-950 p-4 flex flex-col justify-between border border-blue-900 font-mono">
                         <div className="flex justify-between text-[9px] text-blue-300 font-bold uppercase tracking-wider">
-                          <span>Zedia-CAD v4.01</span>
+                          <span>Creatink-CAD v4.01</span>
                           <span>{selectedProductForCheckout?.name || 'CUSTOM_周边'}</span>
                         </div>
                         
@@ -994,46 +1058,65 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
                         </div>
                       </div>
                     ) : (
-                      // Premium AI photorealistic mockup rendering simulation
                       <div className="absolute inset-0 bg-gradient-to-b from-slate-850 to-slate-950 p-4 flex flex-col justify-between text-white">
                         <div className="flex justify-between items-center">
                           <span className="text-[9px] bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full font-black flex items-center space-x-1 shadow-sm">
                             <Sparkles className="h-2.5 w-2.5 animate-pulse" />
-                            <span>AI 智造效果渲染成功</span>
+                            <span>{generatedMockupUrl ? 'AI 生图已完成' : 'AI 实物效果生成'}</span>
                           </span>
-                          <span className="text-[10px] text-gray-400 font-mono">Premium Account</span>
+                          <span className="text-[10px] text-gray-400 font-mono">GPT Image</span>
                         </div>
 
-                        {uploadedDesign ? (
+                        {generatedMockupUrl ? (
                           <div className="flex-grow flex items-center justify-center relative">
-                            {/* Realistic physical shine and overlay container */}
                             <div className="relative group/mock">
                               <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/20 to-white/0 opacity-60 rounded-xl pointer-events-none z-20 mix-blend-overlay animate-pulse" />
                               <div className="absolute -inset-1 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-2xl blur opacity-30 group-hover/mock:opacity-40 transition-opacity" />
                               <div className="relative bg-white/5 border border-white/15 p-3 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-sm">
                                 <img 
-                                  src={uploadedDesign} 
-                                  alt="Mockup view" 
+                                  src={generatedMockupUrl} 
+                                  alt="AI 生成的实物效果图" 
                                   className="h-44 w-44 object-cover rounded-xl"
                                 />
                                 <div className="absolute bottom-2 left-2 right-2 bg-black/70 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10 text-center">
-                                  <span className="text-[9px] font-black text-white">{selectedProductForCheckout?.name} (效果图样品)</span>
+                                  <span className="text-[9px] font-black text-white">{selectedProductForCheckout?.name}（AI 实物效果）</span>
                                 </div>
                               </div>
                             </div>
                           </div>
                         ) : (
-                          <div className="text-center text-slate-400 flex flex-col items-center justify-center flex-grow space-y-2">
-                            <Sparkles className="h-10 w-10 text-amber-400/80 animate-bounce" />
-                            <p className="text-[10px] font-bold">请上传设计图，系统将自动融合高精光泽层</p>
+                          <div className="text-center text-slate-400 flex flex-col items-center justify-center flex-grow space-y-3 px-3">
+                            {isGeneratingMockup ? <Loader2 className="h-10 w-10 text-amber-400/80 animate-spin" /> : <Sparkles className="h-10 w-10 text-amber-400/80" />}
+                            <p className="text-[10px] font-bold">{isGeneratingMockup ? '正在调用 AI 生成实物效果图…' : '上传设计稿后，输入需求并生成真实 AI 实物效果图。'}</p>
+                            {aiGenerationError && <p className="text-[9px] leading-relaxed text-rose-300">{aiGenerationError}</p>}
                           </div>
                         )}
 
                         <p className="text-[8px] text-gray-500 text-center">
-                          * 注: AI 渲染图由 ZediaOS 渲染算法生成，与大货最终成品工艺色准率大于 99.4%。
+                          * AI 效果图由云端模型生成，仅供打样确认；实际成品以工艺审稿结果为准。
                         </p>
                       </div>
                     )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black text-gray-600 block">AI 实物效果描述（可选）</label>
+                    <textarea
+                      value={aiMockupPrompt}
+                      onChange={(e) => setAiMockupPrompt(e.target.value)}
+                      maxLength={500}
+                      placeholder="例如：把设计稿制作成带透明亚克力底座的桌面立牌，棚拍产品摄影，柔和侧光，突出边缘高光。"
+                      className="w-full h-20 resize-none rounded-xl border border-gray-200 bg-slate-50 px-3 py-2 text-[10px] leading-relaxed text-gray-700 outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleRequestAiMockup}
+                      disabled={isGeneratingMockup || !uploadedDesign}
+                      className="w-full rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-2"
+                    >
+                      {isGeneratingMockup ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                      <span>{isGeneratingMockup ? 'AI 正在生成…' : '开通月费 ¥29.9 后生成'}</span>
+                    </button>
                   </div>
                 </div>
 
@@ -1258,7 +1341,7 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
                       {/* Display visual flow timeline when producing/shipped */}
                       {(ord.status === OrderStatus.IN_PRODUCTION || ord.status === OrderStatus.SHIPPED) && ord.timeline && (
                         <div className="bg-slate-50/50 border-t border-gray-100 p-6">
-                          <h5 className="text-xs font-black text-gray-700 uppercase tracking-widest mb-4">● 供应商实时排程看板 (Zedia ERP Live)</h5>
+                          <h5 className="text-xs font-black text-gray-700 uppercase tracking-widest mb-4">● 供应商实时排程看板 (Creatink ERP Live)</h5>
                           <div className="relative">
                             {/* Horizontal Line background */}
                             <div className="absolute top-3 left-6 right-6 h-[2px] bg-gray-200 -z-0" />
@@ -1308,13 +1391,13 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
                 </div>
                 <div className="text-center md:text-left space-y-1">
                   <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                    <h3 className="text-lg font-black text-gray-900">林逸凡 (Zedia钻石采购商)</h3>
+                    <h3 className="text-lg font-black text-gray-900">林逸凡 (Creatink钻石采购商)</h3>
                     <span className="bg-indigo-50 text-indigo-600 text-[10px] px-2 py-0.5 rounded-full font-extrabold">白金VIP商户</span>
                   </div>
-                  <p className="text-xs text-gray-400 font-medium">注册邮箱: lin.yifan@zedia.cn | 级别折扣: 享出厂价 9.2 折特惠</p>
+                  <p className="text-xs text-gray-400 font-medium">注册邮箱: lin.yifan@creatink.cn | 级别折扣: 享出厂价 9.2 折特惠</p>
                   <p className="text-xs text-indigo-600 font-extrabold flex items-center justify-center md:justify-start space-x-1">
                     <Shield className="h-3.5 w-3.5" />
-                    <span>已绑定实名组织: 泽叠创想创意设计有限合伙</span>
+                    <span>已绑定实名组织: 印计创想创意设计有限合伙</span>
                   </p>
                 </div>
               </div>
@@ -1434,6 +1517,56 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
 
       </main>
 
+      {/* 模拟支付：只改变页面内状态，不调用任何支付平台。 */}
+      {showAiGenerationPayment && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 max-w-sm w-full space-y-5 shadow-2xl relative text-center">
+            <button
+              onClick={() => setShowAiGenerationPayment(false)}
+              disabled={isProcessingAiPayment}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-900 font-extrabold text-sm disabled:opacity-50"
+              aria-label="关闭开通窗口"
+            >
+              ✕
+            </button>
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-violet-50 text-violet-600 ring-4 ring-violet-100">
+              <Sparkles className="h-6 w-6" />
+            </div>
+            <div className="space-y-1">
+              <h4 className="text-base font-black text-gray-900">开通 AI 生图月费</h4>
+              <p className="text-xs text-gray-500">本次将以当前设计稿生成 1 张实物效果图。</p>
+            </div>
+            <div className="rounded-xl border border-violet-100 bg-violet-50/60 p-4 text-left space-y-2">
+              <div className="flex justify-between text-xs font-bold text-gray-500">
+                <span>服务名称</span>
+                <span className="text-gray-800">AI 实物效果生图</span>
+              </div>
+              <div className="flex justify-between items-baseline">
+                <span className="text-xs font-black text-gray-900">月费</span>
+                <span className="text-xl font-black text-rose-600">¥29.9/月</span>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowAiGenerationPayment(false)}
+                disabled={isProcessingAiPayment}
+                className="w-1/2 rounded-xl bg-gray-100 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-200 disabled:opacity-50"
+              >
+                取消
+              </button>
+              <button
+                onClick={handleConfirmAiMockupPayment}
+                disabled={isProcessingAiPayment}
+                className="w-1/2 rounded-xl bg-violet-600 py-2.5 text-xs font-black text-white shadow-md hover:bg-violet-700 disabled:opacity-50 flex items-center justify-center gap-1.5"
+              >
+                {isProcessingAiPayment ? <Loader2 className="h-4 w-4 animate-spin" /> : <CreditCard className="h-4 w-4" />}
+                <span>{isProcessingAiPayment ? '开通中…' : '确认开通'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* MODAL 1: PRE-PAY CO-SUB POPUP FOR AI MOCKUP PAYWALL */}
       {showMembershipModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
@@ -1450,7 +1583,7 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
             </div>
 
             <div className="space-y-1">
-              <h4 className="text-base font-black text-gray-900">开通 Zedia 智绘会员</h4>
+              <h4 className="text-base font-black text-gray-900">开通 Creatink 智绘会员</h4>
               <p className="text-xs text-gray-500">
                 解锁 AI 高拟真度折射光影渲染功能，告别平面刀模图。
               </p>
@@ -1560,7 +1693,7 @@ export const BuyerApp: React.FC<BuyerAppProps> = ({
             
             <h4 className="text-base font-black text-gray-900 flex items-center space-x-2">
               <AlertCircle className="h-5 w-5 text-rose-600" />
-              <span>提交 Zedia 平台官方质检售后申请</span>
+              <span>提交 Creatink 平台官方质检售后申请</span>
             </h4>
             
             {disputeSuccessMessage ? (

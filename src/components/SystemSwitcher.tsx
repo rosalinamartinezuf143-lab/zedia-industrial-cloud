@@ -36,7 +36,7 @@ export const SystemSwitcher: React.FC<SystemSwitcherProps> = ({
         {/* Left Side: Enlarged Creative Vector Logo */}
         <div className="flex items-center space-x-3 select-none">
           <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white shadow-md transition-transform hover:scale-105">
-            {/* Embedded elegant vector emblem representing Zedia origami folder folds */}
+            {/* Embedded elegant vector emblem representing Creatink origami folder folds */}
             <Layers className="h-6 w-6 stroke-[2]" />
             <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-rose-500 text-[8px] font-bold text-white ring-2 ring-white animate-pulse">
               OS
@@ -44,10 +44,10 @@ export const SystemSwitcher: React.FC<SystemSwitcherProps> = ({
           </div>
           <div className="flex flex-col text-left">
             <h1 className="text-xl font-black tracking-tight text-gray-900 leading-none flex items-center">
-              Zedia <span className="ml-1 text-xs font-semibold bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded uppercase tracking-wider">Creative</span>
+              Creatink <span className="ml-1 text-xs font-semibold bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded uppercase tracking-wider">Creative</span>
             </h1>
             <span className="text-[10px] font-bold text-violet-600 tracking-widest uppercase mt-1">
-              泽叠创想 • 智能工业云
+              印计创想 • 智能工业云
             </span>
           </div>
         </div>
@@ -88,7 +88,7 @@ export const SystemSwitcher: React.FC<SystemSwitcherProps> = ({
                 </div>
                 <div className="flex flex-col text-left">
                   <span className="text-xs font-extrabold text-gray-800 leading-none">首席审核官</span>
-                  <span className="text-[9px] font-semibold text-fuchsia-500 mt-1">ZediaOS 总控台</span>
+                  <span className="text-[9px] font-semibold text-fuchsia-500 mt-1">Creatink平台总控台</span>
                 </div>
               </div>
             )}
@@ -154,7 +154,7 @@ export const SystemSwitcher: React.FC<SystemSwitcherProps> = ({
                 >
                   <ShieldCheck className="h-4 w-4" />
                   <div className="flex flex-col text-left">
-                    <span>ZediaOS • 平台工艺智库</span>
+                    <span>Creatink平台 • 工艺智库</span>
                     <span className="text-[9px] font-normal text-gray-400">资质审核、智能派单与售后仲裁</span>
                   </div>
                 </button>

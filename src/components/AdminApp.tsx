@@ -63,7 +63,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
           clearInterval(interval);
           onSmartAllocateAll();
           setIsSmartMatching(false);
-          alert('ZediaOS 工艺算法模型分配完毕！已为当前所有 12 大品类未分配订单匹配到最优距离、最高工艺重合率的供应商并推送车间。');
+          alert('Creatink平台 工艺算法模型分配完毕！已为当前所有 12 大品类未分配订单匹配到最优距离、最高工艺重合率的供应商并推送车间。');
           return 100;
         }
         return p + 20;
@@ -115,17 +115,17 @@ export const AdminApp: React.FC<AdminAppProps> = ({
           <div className="space-y-4 animate-fade-in">
             <span className="inline-flex items-center space-x-1.5 bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-100 text-xs font-black px-4 py-1.5 rounded-full shadow-sm">
               <Shield className="h-4 w-4 text-fuchsia-500 animate-pulse" />
-              <span>ZEDIAOS CORE • SECURITY SYSTEM</span>
+              <span>CREATINK 平台 CORE • SECURITY SYSTEM</span>
             </span>
           </div>
 
           {/* Heading */}
           <div className="max-w-3xl space-y-4">
             <h1 className="text-4xl md:text-6xl font-black tracking-tight text-gray-900 leading-tight">
-              ZediaOS <span className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-600 bg-clip-text text-transparent">平台工艺智库</span>
+              Creatink平台 <span className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-600 bg-clip-text text-transparent">工艺智库</span>
             </h1>
             <p className="text-sm md:text-base text-gray-500 font-medium leading-relaxed max-w-2xl mx-auto">
-              集成高维度工艺参数匹配、长三角与珠三角数控车间排产下拨、多客商实名实勘资质审核、官方质量售后合规仲裁以及招商银行级交易资金存管托管于一体的 ZediaOS 云端工业控制台。
+              集成高维度工艺参数匹配、长三角与珠三角数控车间排产下拨、多客商实名实勘资质审核、官方质量售后合规仲裁以及招商银行级交易资金存管托管于一体的 Creatink平台云端工业控制台。
             </p>
           </div>
 
@@ -148,7 +148,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
             </div>
             <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-center">
               <span className="text-[10px] text-gray-400 font-bold uppercase block tracking-wider">托管交易资金</span>
-              <span className="text-2xl md:text-3xl font-black text-gray-900 font-mono mt-1.5 block">¥1.28 M</span>
+              <span className="text-lg md:text-xl font-black text-gray-900 font-mono mt-2 block">¥1,280,000</span>
               <span className="text-[9px] text-emerald-600 font-black mt-1 inline-block bg-emerald-50 border border-emerald-100 px-1.5 py-0.5 rounded">✓ 招商银行托管共管</span>
             </div>
           </div>
@@ -172,7 +172,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
 
         {/* Footer */}
         <div className="border-t border-gray-200 py-6 text-center text-xs text-gray-400 font-semibold relative bg-white">
-          ZediaOS Industrial Grid Control Panel © 2026 泽叠智造工业云 • 数字化版权与特种加工安全系统
+          Creatink平台 Industrial Grid Control Panel © 2026 印计智造工业云 • 数字化版权与特种加工安全系统
         </div>
       </div>
     );
@@ -189,7 +189,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
             <span className="text-xl">🛡️</span>
             <div>
               <h3 className="text-sm font-black text-gray-900 flex items-center gap-1.5">
-                <span>ZediaOS 工艺智库</span>
+                <span>Creatink平台 工艺智库</span>
                 <button
                   onClick={() => setShowCover(true)}
                   className="bg-fuchsia-50 text-fuchsia-600 text-[8px] px-1.5 py-0.5 rounded border border-fuchsia-100 font-bold uppercase tracking-widest hover:bg-fuchsia-100 transition-colors cursor-pointer"
@@ -298,7 +298,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
               {/* User Directory list (8 cols) */}
               <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
-                  <h4 className="font-black text-gray-900 text-sm">ZediaOS 实名账户目录</h4>
+                  <h4 className="font-black text-gray-900 text-sm">Creatink平台 实名账户目录</h4>
                   <input
                     type="text"
                     placeholder="输入用户名、邮箱地址搜索..."
@@ -394,7 +394,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
                           <button
                             onClick={() => {
                               onApproveMerchant(pUsr.id);
-                              alert(`「${pUsr.name}」已被批准正式入驻！其能力组合已成功录入 ZediaOS 供应商智能派单模型。`);
+                              alert(`「${pUsr.name}」已被批准正式入驻！其能力组合已成功录入 Creatink平台供应商智能派单模型。`);
                             }}
                             className="w-1/2 py-2 bg-violet-600 hover:bg-violet-700 text-white text-[10px] font-black rounded-lg shadow-sm cursor-pointer transition-colors"
                           >
@@ -421,7 +421,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
             <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col md:flex-row justify-between items-center gap-6">
               <div className="space-y-1.5 max-w-xl">
                 <span className="bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-100 text-[8px] font-black px-2.5 py-1 rounded-full uppercase tracking-widest inline-block mb-1">
-                  ★ Zedia-Core 派单引擎 v4.0
+                  ★ Creatink-Core 派单引擎 v4.0
                 </span>
                 <h3 className="text-base font-black text-gray-900">长三角、珠三角供应商工艺匹配与手动分配面板</h3>
                 <p className="text-xs text-gray-500 leading-relaxed font-medium">
@@ -570,7 +570,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
             <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-gray-100 pb-4">
                 <div className="space-y-0.5">
-                  <h4 className="font-black text-gray-900 text-sm">ZediaOS 平台对公全链路结算总账本</h4>
+                  <h4 className="font-black text-gray-900 text-sm">Creatink平台对公全链路结算总账本</h4>
                   <p className="text-[10px] text-gray-400 font-bold">所有大货订金支付、供应商结算下拨、客户售后赔款的审计级流水。</p>
                 </div>
 
@@ -655,7 +655,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
         {activeTab === 'merchants' && (
           <div className="space-y-6 animate-fade-in text-left">
             <div className="space-y-1">
-              <h3 className="text-xl font-black text-gray-900 tracking-tight">ZediaOS 平台 100 家合格工艺供应商池</h3>
+              <h3 className="text-xl font-black text-gray-900 tracking-tight">Creatink平台 100 家合格工艺供应商池</h3>
               <p className="text-xs text-gray-500 font-bold">
                 涵盖UV平面过油、五金点漆珐琅、高重磅刺绣、变色PU天地盖折线等全品类高端数控生产设备。
               </p>
@@ -727,7 +727,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
                 <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                   <h4 className="font-black text-gray-900 text-sm flex items-center space-x-2">
                     <Map className="h-5 w-5 text-fuchsia-500" />
-                    <span>ZediaOS 智能数控供应链在途轨迹监控 (长三角-珠三角专线)</span>
+                    <span>Creatink平台智能数控供应链在途轨迹监控 (长三角-珠三角专线)</span>
                   </h4>
                   <span className="text-[10px] text-gray-400 font-bold">高精度 GPS 位置回传中</span>
                 </div>
@@ -810,7 +810,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
                 </div>
 
                 <div className="bg-gray-50 p-3 rounded-xl text-[9px] text-gray-400 border border-gray-150 font-bold">
-                  * 平台运送保险已投保，在途货损将获得 Zedia 承保基金 100% 货值极速赔付。
+                  * 平台运送保险已投保，在途货损将获得 Creatink 承保基金 100% 货值极速赔付。
                 </div>
               </div>
             </div>
@@ -821,7 +821,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({
         {activeTab === 'disputes' && (
           <div className="space-y-6 animate-fade-in text-left">
             <div className="space-y-1">
-              <h3 className="text-xl font-black text-gray-900 tracking-tight">ZediaOS 平台质量合规售后仲裁中心</h3>
+              <h3 className="text-xl font-black text-gray-900 tracking-tight">Creatink平台质量合规售后仲裁中心</h3>
               <p className="text-xs text-gray-500 font-bold">
                 处理采购方提交的质量争议、发货延期漏发赔款诉求，行使最高三方退款及扣点处罚权。
               </p>

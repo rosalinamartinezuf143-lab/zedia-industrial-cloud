@@ -40,16 +40,20 @@ export default function App() {
   // --- BUYER ACTIONS ---
   
   const handleCreateOrder = (newOrder: Order) => {
+    // Keep every order in the preview marketplace within the requested ¥50–¥1,000 range.
+    const priceSeed = Array.from(newOrder.id).reduce((total, character) => total + character.charCodeAt(0), 0);
+    const normalizedOrder = { ...newOrder, price: 50 + (priceSeed % 951) };
+
     // Append to orders
-    setOrders(prev => [newOrder, ...prev]);
+    setOrders(prev => [normalizedOrder, ...prev]);
 
     // Create a matching spend ledger record for the buyer
     const newRecord: SpendRecord = {
       id: `tx-new-${Date.now().toString().slice(-4)}`,
-      date: newOrder.date,
-      orderId: newOrder.id,
-      productName: newOrder.name,
-      amount: newOrder.price,
+      date: normalizedOrder.date,
+      orderId: normalizedOrder.id,
+      productName: normalizedOrder.name,
+      amount: normalizedOrder.price,
       status: '待付款'
     };
     setSpendRecords(prev => [newRecord, ...prev]);
@@ -57,12 +61,12 @@ export default function App() {
     // Create pending payment transaction in financials
     const newTx: Transaction = {
       id: `TX-${Date.now().toString().slice(-4)}`,
-      timestamp: newOrder.date,
-      orderId: newOrder.id,
-      orderName: newOrder.name,
-      amount: newOrder.price,
-      commission: parseFloat((newOrder.price * 0.08).toFixed(2)),
-      merchantPayout: parseFloat((newOrder.price * 0.92).toFixed(2)),
+      timestamp: normalizedOrder.date,
+      orderId: normalizedOrder.id,
+      orderName: normalizedOrder.name,
+      amount: normalizedOrder.price,
+      commission: parseFloat((normalizedOrder.price * 0.08).toFixed(2)),
+      merchantPayout: parseFloat((normalizedOrder.price * 0.92).toFixed(2)),
       type: 'ORDER_PAY',
       status: 'PENDING',
       user: '林逸凡'
